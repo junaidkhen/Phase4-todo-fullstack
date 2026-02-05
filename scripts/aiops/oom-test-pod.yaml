@@ -1,0 +1,35 @@
+# oom-test-pod.yaml
+# Purpose: Create a pod that will be OOMKilled due to exceeding memory limits
+# Part of AIOps Troubleshooting (Chunk E) - User Story 1: Pod Failure Diagnosis
+#
+# This pod uses the stress tool to consume 500MB of memory while having only
+# 100Mi limit, causing OOMKilled. Use this to demonstrate AI-assisted diagnosis.
+#
+# Usage:
+#   kubectl apply -f scripts/aiops/oom-test-pod.yaml -n todo-app
+#   kubectl get pods -n todo-app oom-test -w
+#   kubectl-ai "why was oom-test killed in todo-app"
+#   kubectl delete -f scripts/aiops/oom-test-pod.yaml -n todo-app
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: oom-test
+  labels:
+    app: oom-test
+    purpose: aiops-demo
+    failure-type: oomkilled
+spec:
+  containers:
+  - name: stress
+    image: polinux/stress
+    command: ["stress"]
+    args: ["--vm", "1", "--vm-bytes", "500M", "--vm-hang", "60"]
+    resources:
+      requests:
+        memory: "50Mi"
+        cpu: "50m"
+      limits:
+        memory: "100Mi"
+        cpu: "100m"
+  restartPolicy: Never

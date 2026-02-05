@@ -1,14 +1,15 @@
 # Todo AI Chatbot
 
-A multi-phase todo list application featuring an AI-powered chat interface for natural language task management. Built with Next.js, FastAPI, and Google Gemini AI.
+A multi-phase todo list application featuring an AI-powered chat interface for natural language task management. Built with Next.js, FastAPI, Google Gemini AI, and deployed on Kubernetes.
 
 ## Overview
 
-This project demonstrates a full-stack todo application developed in three phases:
+This project demonstrates a full-stack todo application developed in four phases:
 
 - **Phase I**: In-memory console application (TypeScript/Bun)
 - **Phase II**: Full-stack web application with authentication (Next.js + FastAPI)
 - **Phase III**: AI-powered chat interface for task management (Gemini API)
+- **Phase IV**: Cloud-native containerization and Kubernetes deployment (Docker + Helm + Minikube)
 
 ## Features
 
@@ -18,12 +19,18 @@ This project demonstrates a full-stack todo application developed in three phase
 - **User Isolation** - Strict data separation between users
 - **Persistent Storage** - Tasks stored in Neon PostgreSQL database
 - **Responsive UI** - Works on mobile, tablet, and desktop devices
+- **Containerized Deployment** - Production-ready Docker images with multi-stage builds
+- **Kubernetes Ready** - Helm charts for one-command deployment to any K8s cluster
+- **Health Monitoring** - Readiness and liveness probes for self-healing pods
+- **AIOps Tooling** - AI-assisted troubleshooting with kubectl-ai integration
 
 ---
 
 ## Prerequisites
 
 Before starting, ensure you have:
+
+### Core Development
 
 | Requirement | Version | Check Command |
 |-------------|---------|---------------|
@@ -33,6 +40,15 @@ Before starting, ensure you have:
 | Git | 2.x+ | `git --version` |
 | PostgreSQL | 15+ (or Neon) | [neon.tech](https://neon.tech) |
 | Gemini API Key | - | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+
+### Phase IV: Kubernetes Deployment (Optional)
+
+| Requirement | Version | Check Command |
+|-------------|---------|---------------|
+| Docker Desktop | 24.x+ | `docker --version` |
+| Minikube | 1.32+ | `minikube version` |
+| kubectl | 1.28+ | `kubectl version --client` |
+| Helm | 3.x+ | `helm version` |
 
 ---
 
@@ -126,29 +142,60 @@ todo-fullstack/
 │   ├── src/             # Console app source
 │   └── package.json     # Console dependencies
 │
-├── frontend/             # Phase II/III: Next.js web app + Chat UI
+├── frontend/             # Phase II/III/IV: Next.js web app + Chat UI
 │   ├── src/
 │   │   ├── app/         # App Router pages (signup, signin, tasks, chat)
 │   │   ├── components/  # React components (TaskList, TaskForm, ChatWindow)
 │   │   └── lib/         # Utilities (auth, api)
+│   ├── Dockerfile       # Production container image
+│   ├── .dockerignore    # Docker build exclusions
 │   ├── package.json
 │   └── .env.example
 │
-├── backend/              # Phase II/III: FastAPI backend + Gemini integration
+├── backend/              # Phase II/III/IV: FastAPI backend + Gemini integration
 │   ├── src/
 │   │   ├── models/      # SQLModel database models (Task, Conversation, Message)
 │   │   ├── api/         # FastAPI route handlers (tasks.py, chat.py)
 │   │   ├── auth/        # JWT validation logic
 │   │   ├── gemini/      # Gemini AI integration and tools
 │   │   └── database.py  # Database connection management
+│   ├── Dockerfile       # Production container image
+│   ├── .dockerignore    # Docker build exclusions
+│   ├── requirements-prod.txt  # Production dependencies
 │   ├── main.py          # FastAPI app entry point
 │   ├── requirements.txt
 │   └── .env.example
+│
+├── helm/                 # Phase IV: Kubernetes Helm charts
+│   └── todo-chatbot/    # Main application chart
+│       ├── Chart.yaml   # Chart metadata
+│       ├── values.yaml  # Default configuration
+│       └── templates/   # Kubernetes manifests
+│           ├── backend-deployment.yaml
+│           ├── backend-service.yaml
+│           ├── frontend-deployment.yaml
+│           └── frontend-service.yaml
+│
+├── scripts/              # Phase IV: Deployment and operations scripts
+│   ├── deploy/          # Deployment automation
+│   │   ├── create-secrets.sh
+│   │   ├── deploy.sh
+│   │   └── verify.sh
+│   └── aiops/           # AIOps and diagnostics
+│       ├── health-check.sh
+│       └── health-report.sh
+│
+├── docs/                 # Phase IV: Operations documentation
+│   ├── DEPLOYMENT.md    # Kubernetes deployment guide
+│   ├── TROUBLESHOOTING.md
+│   ├── AIOPS-DEMO.md    # AIOps demonstration guide
+│   └── AI-TOOLS-USAGE-LOG.md
 │
 ├── specs/                # Feature specifications (Spec-Driven Development)
 │   ├── phase1/          # Phase I constitution
 │   ├── phase2/          # Phase II constitution
 │   ├── phase3/          # Phase III constitution
+│   ├── phase4/          # Phase IV constitution
 │   └── ###-feature/     # Per-feature specs (spec.md, plan.md, tasks.md)
 │
 ├── history/
@@ -165,8 +212,11 @@ todo-fullstack/
 | Directory | Phase | Purpose |
 |-----------|-------|---------|
 | `console/` | I | Standalone console todo app with in-memory storage |
-| `frontend/` | II/III | Next.js web application with auth and chat UI |
-| `backend/` | II/III | FastAPI REST API with PostgreSQL and Gemini AI |
+| `frontend/` | II/III/IV | Next.js web application with auth, chat UI, and Dockerfile |
+| `backend/` | II/III/IV | FastAPI REST API with PostgreSQL, Gemini AI, and Dockerfile |
+| `helm/` | IV | Kubernetes Helm charts for application deployment |
+| `scripts/` | IV | Deployment automation and AIOps diagnostic scripts |
+| `docs/` | IV | Operations documentation and troubleshooting guides |
 | `specs/` | All | Specification documents driving development |
 | `history/` | All | Development history and architectural decisions |
 
@@ -253,6 +303,115 @@ TaskBot: "Task 'Finish math homework' has been deleted."
 
 ---
 
+## Kubernetes Deployment (Phase IV)
+
+Deploy the application to a local Kubernetes cluster using Helm.
+
+### 1. Start Minikube Cluster
+
+```bash
+# Start cluster with adequate resources
+minikube start --cpus=2 --memory=4096 --driver=docker
+
+# Enable required addons
+minikube addons enable ingress
+minikube addons enable metrics-server
+
+# Verify cluster is ready
+kubectl get nodes
+```
+
+### 2. Build Docker Images
+
+```bash
+# Switch to Minikube's Docker daemon
+eval $(minikube docker-env)
+
+# Build backend image
+docker build -t todo-backend:local ./backend
+
+# Build frontend image
+docker build -t todo-frontend:local ./frontend
+
+# Verify images
+docker images | grep todo-
+```
+
+### 3. Create Kubernetes Secrets
+
+```bash
+# Create namespace
+kubectl create namespace todo-app
+
+# Create secrets (replace with your actual values)
+kubectl create secret generic todo-secrets \
+  --namespace todo-app \
+  --from-literal=GEMINI_API_KEY="your-gemini-api-key" \
+  --from-literal=DATABASE_URL="postgresql+asyncpg://user:pass@host/db?sslmode=require" \
+  --from-literal=BETTER_AUTH_SECRET="your-32-character-secret"
+```
+
+### 4. Deploy with Helm
+
+```bash
+# Lint chart (optional)
+helm lint ./helm/todo-chatbot
+
+# Install the application
+helm install todo-chatbot ./helm/todo-chatbot \
+  --namespace todo-app \
+  --wait \
+  --timeout 5m
+
+# Verify deployment
+kubectl get pods -n todo-app
+kubectl get svc -n todo-app
+```
+
+### 5. Access the Application
+
+```bash
+# Get frontend URL
+minikube service todo-frontend -n todo-app --url
+
+# Or use port-forward
+kubectl port-forward svc/todo-frontend 3000:3000 -n todo-app
+# Access at http://localhost:3000
+```
+
+### Helm Chart Configuration
+
+Key values in `helm/todo-chatbot/values.yaml`:
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `backend.replicaCount` | 1 | Backend pod replicas |
+| `backend.resources.limits.memory` | 512Mi | Backend memory limit |
+| `frontend.replicaCount` | 1 | Frontend pod replicas |
+| `frontend.service.nodePort` | 30080 | Frontend NodePort |
+
+### Useful Commands
+
+```bash
+# Check pod logs
+kubectl logs -l app=todo-backend -n todo-app
+
+# Check pod health
+kubectl describe pod -l app=todo-backend -n todo-app
+
+# Scale deployment
+kubectl scale deployment todo-backend --replicas=2 -n todo-app
+
+# Upgrade release
+helm upgrade todo-chatbot ./helm/todo-chatbot -n todo-app
+
+# Uninstall
+helm uninstall todo-chatbot -n todo-app
+kubectl delete namespace todo-app
+```
+
+---
+
 ## Running Tests
 
 ### Backend Tests
@@ -330,6 +489,33 @@ npm test
     - Frontend: `npm run dev -- -p 3001`
   - Update environment variables to match new ports
 
+### Kubernetes: Pod CrashLoopBackOff
+
+- **Symptom**: Backend pod keeps restarting
+- **Solutions**:
+  - Check logs: `kubectl logs -l app=todo-backend -n todo-app --previous`
+  - Verify secrets exist: `kubectl get secret todo-secrets -n todo-app`
+  - Check database connectivity from cluster
+  - Restart deployment: `kubectl rollout restart deployment/todo-backend -n todo-app`
+
+### Kubernetes: Pods stuck in Pending
+
+- **Symptom**: Pods never reach Running state
+- **Solutions**:
+  - Check events: `kubectl describe pod <pod-name> -n todo-app`
+  - Verify node resources: `kubectl top nodes`
+  - Check if images exist: `docker images | grep todo-`
+  - Ensure Minikube Docker env is set: `eval $(minikube docker-env)`
+
+### Kubernetes: Service not accessible
+
+- **Symptom**: Cannot reach frontend via browser
+- **Solutions**:
+  - Use minikube service: `minikube service todo-frontend -n todo-app`
+  - Or port-forward: `kubectl port-forward svc/todo-frontend 3000:3000 -n todo-app`
+  - Check service exists: `kubectl get svc -n todo-app`
+  - Verify pod is ready: `kubectl get pods -n todo-app`
+
 ---
 
 ## Development
@@ -375,5 +561,8 @@ Built with:
 - **Backend**: FastAPI, Python 3.13+, SQLModel, asyncpg
 - **Database**: PostgreSQL (Neon serverless)
 - **AI**: Google Gemini API
-- **Development**: Following Spec-Driven Development methodology
-"# todo-fullstack-chatbot" 
+- **Containers**: Docker with multi-stage builds
+- **Orchestration**: Kubernetes, Helm 3, Minikube
+- **AIOps**: kubectl-ai for AI-assisted troubleshooting
+- **Development**: Following Spec-Driven Development methodology 
+"# Phase4-todo-fullstack" 

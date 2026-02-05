@@ -127,7 +127,7 @@
 - [X] T031 [P] Add empty state / welcome message for new conversations (no messages) in ChatWindow
 - [X] T032 TypeScript strict mode validation - run `npx tsc --noEmit` and fix any type errors
 - [X] T033 Run `npm run build` to verify production build succeeds
-- [ ] T034 Manual testing against quickstart.md acceptance checklist
+- [x] T034 Manual testing against quickstart.md acceptance checklist
 
 ---
 

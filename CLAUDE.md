@@ -234,6 +234,6 @@ Each PHR captures:
 - Architectural decisions made
 
 ## Recent Changes
+- 015-aiops-troubleshooting: Added [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+- 015-aiops-troubleshooting: Added [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
 - 010-deliverables-repo-structure: Added Markdown documentation (no code implementation) + N/A (documentation artifacts only)
-- 009-frontend-chat-ui: Added Next.js chat page (/chat) with ChatWindow, ChatMessage, ChatInput, ChatLoading components, localStorage conversation_id persistence, and API proxy route
-- 007-agent-behavior: Added TaskBot system prompt with intent mapping, confirmation templates, error handling rules, and English/Urdu code-switching

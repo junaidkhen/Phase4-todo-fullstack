@@ -167,7 +167,7 @@
 - [x] T031 [P] Add module docstring and function docstrings per persistence-api.md contract in backend/src/persistence.py
 - [x] T032 [P] Add __all__ exports for public API (get_or_create_conversation, fetch_history, store_user_message, store_assistant_response) in backend/src/persistence.py
 - [x] T033 Export Conversation, Message, MessageRole from backend/src/models/__init__.py
-- [ ] T034 Run quickstart.md validation scenarios manually to verify all functions work
+- [x] T034 Run quickstart.md validation scenarios manually to verify all functions work
 
 ---
 

@@ -1,0 +1,80 @@
+==============================================
+  KUBERNETES HEALTH CHECK: todo-app
+  Generated: Sun Feb  1 21:14:08 PKT 2026
+  Tool: health-check.sh (kubectl-ai fallback)
+==============================================
+
+## 1. POD STATUS
+----------------------------------------
+NAME                             READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+todo-backend-65fb4d8495-vcz7x    1/1     Running   0          24m   10.244.0.9    minikube   <none>           <none>
+todo-frontend-54f99c4796-6wphr   1/1     Running   0          24m   10.244.0.10   minikube   <none>           <none>
+
+## 2. DEPLOYMENT STATUS
+----------------------------------------
+NAME            READY   UP-TO-DATE   AVAILABLE   AGE
+todo-backend    1/1     1            1           24m
+todo-frontend   1/1     1            1           24m
+
+## 3. SERVICE STATUS
+----------------------------------------
+NAME            TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+todo-backend    ClusterIP   10.97.1.91     <none>        8000/TCP         24m
+todo-frontend   NodePort    10.99.171.12   <none>        3000:30080/TCP   24m
+
+## 4. RESOURCE USAGE
+----------------------------------------
+NAME                             CPU(cores)   MEMORY(bytes)   
+todo-backend-65fb4d8495-vcz7x    4m           170Mi           
+todo-frontend-54f99c4796-6wphr   14m          42Mi            
+
+## 5. POD RESTART COUNTS
+----------------------------------------
+todo-backend-65fb4d8495-vcz7x: restarts=0
+todo-frontend-54f99c4796-6wphr: restarts=0
+
+## 6. RECENT EVENTS (last 10)
+----------------------------------------
+24m         Normal    SuccessfulCreate    replicaset/todo-frontend-54f99c4796   Created pod: todo-frontend-54f99c4796-6wphr
+24m         Normal    Scheduled           pod/todo-backend-65fb4d8495-vcz7x     Successfully assigned todo-app/todo-backend-65fb4d8495-vcz7x to minikube
+24m         Normal    Started             pod/todo-backend-65fb4d8495-vcz7x     Container started
+24m         Normal    Created             pod/todo-backend-65fb4d8495-vcz7x     Container created
+24m         Normal    Created             pod/todo-frontend-54f99c4796-6wphr    Container created
+24m         Normal    Pulled              pod/todo-backend-65fb4d8495-vcz7x     Container image "todo-backend:local" already present on machine and can be accessed by the pod
+24m         Normal    Pulled              pod/todo-frontend-54f99c4796-6wphr    Container image "todo-frontend:local" already present on machine and can be accessed by the pod
+24m         Normal    Started             pod/todo-frontend-54f99c4796-6wphr    Container started
+24m         Warning   Unhealthy           pod/todo-frontend-54f99c4796-6wphr    Readiness probe failed: Get "http://10.244.0.10:3000/signin": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+24m         Warning   Unhealthy           pod/todo-backend-65fb4d8495-vcz7x     Readiness probe failed: Get "http://10.244.0.9:8000/health": dial tcp 10.244.0.9:8000: connect: connection refused
+
+## 7. WARNINGS
+----------------------------------------
+LAST SEEN   TYPE      REASON      OBJECT                               MESSAGE
+24m         Warning   Unhealthy   pod/todo-backend-65fb4d8495-vcz7x    Readiness probe failed: Get "http://10.244.0.9:8000/health": dial tcp 10.244.0.9:8000: connect: connection refused
+28m         Warning   BackOff     pod/todo-backend-65fb4d8495-wthhx    Back-off restarting failed container backend in pod todo-backend-65fb4d8495-wthhx_todo-app(2b46ebbd-b683-4428-a60f-ac4049fb22b1)
+24m         Warning   Unhealthy   pod/todo-frontend-54f99c4796-6wphr   Readiness probe failed: Get "http://10.244.0.10:3000/signin": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+
+## 8. PODS WITHOUT RESOURCE LIMITS
+----------------------------------------
+./scripts/aiops/health-check.sh: line 61: jq: command not found
+All pods have resource limits defined.
+
+## 9. PROBE STATUS
+----------------------------------------
+--- todo-backend-65fb4d8495-vcz7x ---
+    Liveness:   http-get http://:8000/health delay=30s timeout=5s period=30s #success=1 #failure=5
+    Readiness:  http-get http://:8000/health delay=5s timeout=3s period=10s #success=1 #failure=3
+    Environment:
+      PORT:                8000
+--- todo-frontend-54f99c4796-6wphr ---
+    Liveness:   http-get http://:3000/ delay=20s timeout=5s period=30s #success=1 #failure=5
+    Readiness:  http-get http://:3000/ delay=10s timeout=3s period=10s #success=1 #failure=3
+    Environment:
+      NODE_ENV:             production
+
+## 10. ERROR STATES CHECK
+----------------------------------------
+OK: No pods in error state.
+
+==============================================
+  HEALTH CHECK COMPLETE
+==============================================

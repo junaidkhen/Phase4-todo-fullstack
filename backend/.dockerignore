@@ -1,0 +1,51 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Testing
+tests/
+test_*.py
+pytest.ini
+.pytest_cache/
+coverage/
+.coverage
+htmlcov/
+
+# Environment files with secrets
+.env
+.env.*
+!.env.example
+
+# Development database
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+docs/
+
+# Development tools
+black/
+mypy/
+flake8/
+
+# Misc
+*.log
+*.tmp
+.DS_Store

@@ -2,9 +2,9 @@
 
 <!--
 Sync Impact Report:
-- Version change: 2.0.0 → 3.0.0
+- Version change: 3.0.0 → 4.0.0
 - Modified principles: None (routing document only)
-- Added sections: Phase III routing entry, Phase III Constitution Summary
+- Added sections: Phase IV routing entry, Phase IV Constitution Summary
 - Removed sections: None
 - Templates requiring updates:
   ✅ Plan template compatibility verified
@@ -25,7 +25,8 @@ The active constitution depends on which phase you're working on:
 |-------|------------------|--------|--------------|
 | **Phase I** | [`specs/phase1/constitution.md`](../../specs/phase1/constitution.md) | ✅ **Completed** | In-memory console app |
 | **Phase II** | [`specs/phase2/constitution.md`](../../specs/phase2/constitution.md) | ✅ **Completed** | Full-stack web app |
-| **Phase III** | [`specs/phase3/constitution.md`](../../specs/phase3/constitution.md) | 🚧 **Active** | AI Chatbot (Gemini Powered) |
+| **Phase III** | [`specs/phase3/constitution.md`](../../specs/phase3/constitution.md) | ✅ **Completed** | AI Chatbot (Gemini Powered) |
+| **Phase IV** | [`specs/phase4/constitution.md`](../../specs/phase4/constitution.md) | 🚧 **Active** | Local Kubernetes Deployment |
 
 ### How to Use
 
@@ -39,12 +40,17 @@ The active constitution depends on which phase you're working on:
    - Applies to code in `/frontend` and `/backend` directories
    - Principles: Multi-user, persistence, REST API, JWT auth
 
-3. **Working on Phase III** (AI chatbot - current focus):
+3. **Working on Phase III** (AI chatbot maintenance):
    - Follow `specs/phase3/constitution.md`
    - Applies to Gemini integration and chat UI
    - Principles: Stateless backend, Gemini free tier, conversational interface
 
-4. **Working on shared infrastructure** (this is rare):
+4. **Working on Phase IV** (Kubernetes deployment - current focus):
+   - Follow `specs/phase4/constitution.md`
+   - Applies to Dockerfiles, Helm charts, K8s manifests
+   - Principles: AI-assisted DevOps, stateless containers, local Minikube
+
+5. **Working on shared infrastructure** (this is rare):
    - Follow universal principles (listed below)
    - Applies to root-level configuration files
 
@@ -70,7 +76,7 @@ Maintain clear separation of concerns with well-defined module boundaries. Depen
 
 - Clear, meaningful error messages
 - Comprehensive input validation
-- No hardcoded secrets (use `.env`)
+- No hardcoded secrets (use `.env` or Kubernetes Secrets)
 - Code follows language-specific style guides (PEP 8 for Python, ESLint for TypeScript)
 
 ### V. Documentation
@@ -136,16 +142,52 @@ Each phase constitution is authoritative for its domain. When conflicts arise be
 - ORM/DB: SQLModel + Neon PostgreSQL
 - Auth: Better Auth (user_id from auth)
 
+### Phase IV Constitution Summary
+
+**File**: `specs/phase4/constitution.md`
+
+**Core Principles**:
+1. Spec-Driven Development Only
+2. AI-Assisted DevOps First (Gordon, kubectl-ai, kagent)
+3. Stateless Container Design
+4. Security Through Kubernetes Secrets
+5. Resource-Efficient Local Deployment
+6. Production-Ready Configuration (probes, limits)
+7. Iterative Refinement via AI Tools
+
+**Applies To**: `/helm`, `Dockerfile`s, Kubernetes manifests, deployment scripts
+
+**Technology Stack**:
+- Container Runtime: Docker Desktop + Minikube
+- AI DevOps Tools: Docker AI Agent (Gordon), kubectl-ai, kagent
+- Orchestration: Helm 3.x, kubectl
+- Images: Python 3.11-slim (backend), Node 20-alpine (frontend)
+- External: Neon PostgreSQL, Gemini API (unchanged from Phase III)
+
+**Key Skills Demonstrated**:
+1. AI-Assisted Containerization (Gordon + Dockerfile mastery)
+2. Helm Chart Authoring & Templating
+3. AI-Driven Kubernetes Troubleshooting (kubectl-ai + kagent)
+4. Local Cluster Management (Minikube)
+5. Cloud-Native Best Practices & AIOps Mindset
+
 ## Monorepo Structure
 
 ```
 /
 ├── console/                        # Phase I: In-memory console app
 │   └── [Governed by specs/phase1/constitution.md]
-├── frontend/                       # Phase II/III: Next.js web app / Chat UI
-│   └── [Governed by specs/phase3/constitution.md - current]
-├── backend/                        # Phase II/III: FastAPI backend / Gemini integration
-│   └── [Governed by specs/phase3/constitution.md - current]
+├── frontend/                       # Phase II/III/IV: Next.js web app / Chat UI
+│   ├── Dockerfile                  # Phase IV: Container definition
+│   └── [Governed by specs/phase4/constitution.md - current]
+├── backend/                        # Phase II/III/IV: FastAPI backend / Gemini integration
+│   ├── Dockerfile                  # Phase IV: Container definition
+│   └── [Governed by specs/phase4/constitution.md - current]
+├── helm/                           # Phase IV: Helm charts
+│   └── todo-chatbot/
+│       ├── Chart.yaml
+│       ├── values.yaml
+│       └── templates/
 ├── specs/
 │   ├── phase1/
 │   │   ├── constitution.md         # Phase I governance
@@ -153,9 +195,12 @@ Each phase constitution is authoritative for its domain. When conflicts arise be
 │   ├── phase2/
 │   │   ├── constitution.md         # Phase II governance
 │   │   └── [Phase II specifications]
-│   └── phase3/
-│       ├── constitution.md         # Phase III governance
-│       └── [Phase III specifications]
+│   ├── phase3/
+│   │   ├── constitution.md         # Phase III governance
+│   │   └── [Phase III specifications]
+│   └── phase4/
+│       ├── constitution.md         # Phase IV governance
+│       └── [Phase IV specifications]
 ├── history/
 │   ├── prompts/                    # Prompt History Records
 │   └── adr/                        # Architecture Decision Records
@@ -173,7 +218,7 @@ Each phase constitution is authoritative for its domain. When conflicts arise be
 
 ### Amending a Phase-Specific Constitution
 
-To amend a phase constitution (e.g., `specs/phase3/constitution.md`):
+To amend a phase constitution (e.g., `specs/phase4/constitution.md`):
 
 1. Document justification for the change
 2. Get user approval
@@ -208,12 +253,20 @@ To amend the universal principles in this file:
 - Multi-user isolation verified on all data operations
 - Type safety enforced (TypeScript strict mode, Python type hints)
 
-### For Phase III (AI Chatbot - Current)
+### For Phase III (AI Chatbot)
 - Follow `specs/phase3/constitution.md`
 - Gemini API free tier compliance required
 - Rate limit awareness (5-15 RPM)
 - User isolation on all tool calls
 - Conversation history persistence verified
+
+### For Phase IV (Kubernetes Deployment - Current)
+- Follow `specs/phase4/constitution.md`
+- AI DevOps tools usage documented
+- Stateless container verification
+- Secrets management via Kubernetes Secrets only
+- Resource limits validated for Minikube
+- Health probes (readiness/liveness) required
 
 ### For All Phases
 - All PRs verify constitutional compliance
@@ -228,5 +281,6 @@ To amend the universal principles in this file:
 | 1.0.0 | 2026-01-02 | Initial unified constitution for Phase II |
 | 2.0.0 | 2026-01-02 | **MAJOR**: Restructured into phase-specific constitutions with routing |
 | 3.0.0 | 2026-01-16 | **MAJOR**: Added Phase III (AI Chatbot with Gemini) constitution |
+| 4.0.0 | 2026-01-30 | **MAJOR**: Added Phase IV (Local Kubernetes Deployment) constitution |
 
-**Current Version**: 3.0.0 | **Last Amended**: 2026-01-16
+**Current Version**: 4.0.0 | **Last Amended**: 2026-01-30

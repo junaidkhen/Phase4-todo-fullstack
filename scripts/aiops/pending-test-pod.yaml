@@ -1,0 +1,33 @@
+# pending-test-pod.yaml
+# Purpose: Create a pod that will stay in Pending state due to impossible resource requests
+# Part of AIOps Troubleshooting (Chunk E) - User Story 1: Pod Failure Diagnosis
+#
+# This pod requests 100Gi of memory which exceeds Minikube's capacity,
+# causing FailedScheduling events. Use this to demonstrate AI-assisted diagnosis.
+#
+# Usage:
+#   kubectl apply -f scripts/aiops/pending-test-pod.yaml -n todo-app
+#   kubectl-ai "why is pending-test not starting in todo-app"
+#   kubectl delete -f scripts/aiops/pending-test-pod.yaml -n todo-app
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pending-test
+  labels:
+    app: pending-test
+    purpose: aiops-demo
+    failure-type: pending
+spec:
+  containers:
+  - name: nginx
+    image: nginx:alpine
+    resources:
+      requests:
+        memory: "100Gi"
+        cpu: "100"
+      limits:
+        memory: "100Gi"
+        cpu: "100"
+  # Never actually schedule - resources are impossible
+  restartPolicy: Never
