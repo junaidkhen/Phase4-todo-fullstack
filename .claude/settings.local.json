@@ -117,7 +117,9 @@
       "Bash(minikube docker-env:*)",
       "Bash(pip index versions:*)",
       "Bash(DOCKER_TLS_VERIFY=1 DOCKER_HOST=tcp://127.0.0.1:51796 DOCKER_CERT_PATH=/home/junaidkh84/.minikube/certs docker build:*)",
-      "Bash(DOCKER_TLS_VERIFY=1 DOCKER_HOST=tcp://127.0.0.1:51796 DOCKER_CERT_PATH=/home/junaidkh84/.minikube/certs docker images:*)"
+      "Bash(DOCKER_TLS_VERIFY=1 DOCKER_HOST=tcp://127.0.0.1:51796 DOCKER_CERT_PATH=/home/junaidkh84/.minikube/certs docker images:*)",
+      "Bash(source:*)",
+      "Bash(helm upgrade:*)"
     ]
   }
 }

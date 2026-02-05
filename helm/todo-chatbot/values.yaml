@@ -37,6 +37,7 @@ backend:
     # Non-sensitive configuration
     PORT: "8000"
     PYTHONUNBUFFERED: "1"
+    GEMINI_MODEL: "gemini-2.5-flash"
 
 # Frontend configuration
 frontend:
